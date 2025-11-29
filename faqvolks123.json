@@ -1,0 +1,2315 @@
+{
+    "flow": {
+        "onboarding": {
+            "$contentActions": [
+                {
+                    "input": {
+                        "bypass": false,
+                        "$cardContent": {
+                            "document": {
+                                "id": "997eb224-d4d3-4a25-91e6-ad04c38c4543",
+                                "type": "text/plain",
+                                "content": "Initial"
+                            },
+                            "editable": false,
+                            "deletable": false,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false,
+                        "variable": "Initial"
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [
+                {
+                    "stateId": "{{input.content@lastState}}",
+                    "typeOfStateId": "variable",
+                    "$id": "6f79791b-588e-4916-a34a-01e746412633",
+                    "conditions": [
+                        {
+                            "source": "context",
+                            "comparison": "exists",
+                            "values": [],
+                            "variable": "input.content@lastState"
+                        }
+                    ],
+                    "$invalid": false
+                },
+                {
+                    "stateId": "73911eb7-d4fe-412b-9206-de1ca3e2ee72",
+                    "typeOfStateId": "state",
+                    "$connId": "con_3",
+                    "$id": "6f525bb8-4919-4e76-8f9e-79d7c55bbbfc",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "exists",
+                            "values": []
+                        }
+                    ],
+                    "$invalid": false
+                }
+            ],
+            "$enteringCustomActions": [
+                {
+                    "$id": "1234-1234-1234-tracking-exibicao",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "Exibição",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "[{{application.identifier}}][{{state.name}}] Exibição",
+                        "action": "Entrada"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [
+                {
+                    "$id": "1234-1234-1234-tracking-exibicao",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "Exibição",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "[{{application.identifier}}][{{state.name}}] Exibição",
+                        "action": "Saida"
+                    },
+                    "conditions": []
+                },
+                {
+                    "$id": "1234-1234-1234-tracking-selecao",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "Seleção",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "[{{application.identifier}}][{{state.name}}] Seleção",
+                        "action": "{{input.content}}"
+                    },
+                    "conditions": [
+                        {
+                            "values": [],
+                            "source": "input",
+                            "comparison": "exists"
+                        }
+                    ]
+                }
+            ],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "fallback",
+                "$invalid": false
+            },
+            "$tags": [
+                {
+                    "id": "blip-tag-7fab4fb0-ee9c-4a58-bd7a-b9bbfbf73923",
+                    "label": "TrackEvent",
+                    "background": "#61D36F",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-3f4c9d01-e0a0-4329-af25-5d8738753c9d",
+                    "label": "UserInput",
+                    "background": "#000000",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "onboarding",
+            "root": true,
+            "$title": "Início",
+            "$position": {
+                "top": "274.556px",
+                "left": "783.111px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "fallback": {
+            "$contentActions": [
+                {
+                    "input": {
+                        "bypass": true,
+                        "$cardContent": {
+                            "document": {
+                                "id": "8bbf688e-2670-429f-83a9-099188b39801",
+                                "type": "text/plain",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [],
+            "$enteringCustomActions": [
+                {
+                    "$id": "ef2d0dc9-25c4-4af4-aecc-ba0fefef4c73-tracking-exibicao",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "Exibição",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "[{{application.identifier}}][{{state.name}}] Exibição",
+                        "action": "Entrada"
+                    },
+                    "conditions": []
+                },
+                {
+                    "$id": "ef2d0dc9-25c4-4af4-aecc-ba0fefef4c73",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "Registro de eventos",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "Inputs inesperados",
+                        "action": "{{state.previous.name}} - {{input.content}}"
+                    },
+                    "conditions": []
+                },
+                {
+                    "$id": "92b99808-c99c-4d80-a2e7-21e5225b13b5",
+                    "$typeOfContent": "",
+                    "type": "ExecuteScript",
+                    "$title": "inputExcecoes",
+                    "$invalid": false,
+                    "settings": {
+                        "function": "run",
+                        "source": "function run(inputContent) {\n\tlet redirect = \"{{resource.redirect@GPT}}\"\n\n\tlet previous = \"{{state.previous.id}}\";\n\tlet previousSubFlow = \"{{stateSubFluxo}}\";\n\ttry {\n\t\treturn {\n\t\t\t\"origin\": redirect,\n\t\t\t\"lastState\": previousSubFlow ? previousSubFlow : previous,\n\t\t\t\"lastName\": \"{{state.previous.name}}\",\n\t\t\t\"inputType\": \"menu dinamico\",\n\t\t\tinputContent\n\t\t};\n\n\t} catch (error) {\n\t\treturn \"ERROR_FORMATTING_INPUT_CONTENT\"\n\t}\n}",
+                        "inputVariables": [
+                            "input.content"
+                        ],
+                        "outputVariable": "inputExcecoes",
+                        "LocalTimeZoneEnabled": false
+                    },
+                    "conditions": []
+                },
+                {
+                    "$id": "95629946-9f20-499f-8136-34395f51b3c5",
+                    "$typeOfContent": "",
+                    "type": "SetVariable",
+                    "$title": "Resta id subfluxo salvo",
+                    "$invalid": false,
+                    "settings": {
+                        "variable": "stateSubFluxo",
+                        "expiration": 1
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [
+                {
+                    "$id": "d54d9b2b-bb87-4c5a-9b42-578f7c984e3f",
+                    "$typeOfContent": "",
+                    "type": "Redirect",
+                    "$title": "Redirecionar a um serviço",
+                    "$invalid": false,
+                    "settings": {
+                        "context": {
+                            "type": "text/plain",
+                            "value": "{{inputExcecoes}}"
+                        },
+                        "address": "{{resource.redirect@excecao}}"
+                    },
+                    "conditions": []
+                },
+                {
+                    "$id": "d54d9b2b-bb87-4c5a-9b42-578f7c984e3f-tracking-exibicao",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "Exibição",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "[{{application.identifier}}][{{state.name}}] Exibição",
+                        "action": "Saida"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "onboarding",
+                "$invalid": false
+            },
+            "$tags": [
+                {
+                    "id": "blip-tag-cf65821f-db1f-4422-960b-e55987b634b5",
+                    "label": "TrackEvent",
+                    "background": "#61D36F",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-e25c0b45-a88f-4cf7-aed8-5a21b80b0983",
+                    "label": "ExecuteScript",
+                    "background": "#FF961E",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-730abf25-0504-4374-bcc7-2315dca34aa9",
+                    "label": "SetVariable",
+                    "background": "#FF4A1E",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-2b4bf274-8520-4596-9e40-90b213e81043",
+                    "label": "Redirect",
+                    "background": "#1EA1FF",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "fallback",
+            "$title": "Exceções",
+            "$position": {
+                "top": "267px",
+                "left": "291px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "12cedb73-db0f-4cf4-b687-07872f086a07": {
+            "$contentActions": [
+                {
+                    "action": {
+                        "$id": "1195368f-dd1e-4fa8-8074-cf2af23ab97d",
+                        "$typeOfContent": "chat-state",
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "d31f643d-6d94-48ef-b793-01434057a174",
+                            "type": "application/vnd.lime.chatstate+json",
+                            "content": {
+                                "state": "composing",
+                                "interval": 1000
+                            }
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "d31f643d-6d94-48ef-b793-01434057a174",
+                                "type": "application/vnd.lime.chatstate+json",
+                                "content": {
+                                    "state": "composing",
+                                    "interval": 1000
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "action": {
+                        "$id": "45564f67-4be4-4615-b2b0-5007a9f5e583",
+                        "$typeOfContent": "text",
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "01c9b837-633c-4728-9275-9814bf9a605d",
+                            "type": "text/plain",
+                            "content": "<b>Fluxo Geral</b>\n\nGarantir que os textos sigam o do figma.\n\n<b>Este é apenas um modelo para agilizar o desenvolvimento, é necessário sempre seguir o figma que é focado ao negócio do cliente</b>",
+                            "metadata": {}
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "01c9b837-633c-4728-9275-9814bf9a605d",
+                                "type": "text/plain",
+                                "content": "<b>Fluxo Geral</b>\n\nGarantir que os textos sigam o do figma.\n\n<b>Este é apenas um modelo para agilizar o desenvolvimento, é necessário sempre seguir o figma que é focado ao negócio do cliente</b>"
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "input": {
+                        "bypass": true,
+                        "$cardContent": {
+                            "document": {
+                                "id": "d356bdcc-071c-4454-b9c4-6321cd8a524c",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [],
+            "$enteringCustomActions": [
+                {
+                    "$id": "1234-1234-1234-tracking-exibicao",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "Exibição",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "[{{application.identifier}}][{{state.name}}] Exibição",
+                        "action": "Entrada"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [
+                {
+                    "$id": "1234-1234-1234-tracking-exibicao",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "Exibição",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "[{{application.identifier}}][{{state.name}}] Exibição",
+                        "action": "Saida"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "onboarding",
+                "$invalid": false,
+                "typeOfStateId": "state"
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-1a7cff3a-e62f-474f-b9c7-85bf29b6ac9d",
+                    "label": "TrackEvent",
+                    "background": "#61D36F",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-d47cbe6a-b7cc-4550-bad7-6a90e58aa39d",
+                    "label": "SendMessage",
+                    "background": "#EE82EE",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "12cedb73-db0f-4cf4-b687-07872f086a07",
+            "root": false,
+            "$title": "OBSERVAÇÕES",
+            "$position": {
+                "top": "46px",
+                "left": "249px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "a9eeda1d-dd4a-4bb1-acda-c80c6a73c0b2": {
+            "$contentActions": [
+                {
+                    "input": {
+                        "bypass": true,
+                        "$cardContent": {
+                            "document": {
+                                "id": "083c0365-fcbf-4855-9966-009bcebc642c",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [],
+            "$enteringCustomActions": [
+                {
+                    "$id": "1234-1234-1234-tracking-exibicao",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "Exibição",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "[{{application.identifier}}][{{state.name}}] Exibição",
+                        "action": "Entrada"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [
+                {
+                    "$id": "74b1eb6b-8dec-479f-98e4-5680cc3eaf96",
+                    "$typeOfContent": "",
+                    "type": "Redirect",
+                    "$title": "Redirecionar a um serviço",
+                    "$invalid": false,
+                    "settings": {
+                        "context": {
+                            "type": "text/plain",
+                            "value": "@redirect"
+                        },
+                        "address": "{{resource.redirect@ath}}"
+                    },
+                    "conditions": []
+                },
+                {
+                    "$id": "74b1eb6b-8dec-479f-98e4-5680cc3eaf96-tracking-exibicao",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "Exibição",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "[{{application.identifier}}][{{state.name}}] Exibição",
+                        "action": "Saida"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "onboarding",
+                "$invalid": false,
+                "typeOfStateId": "state"
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-b405bf44-4ab9-46bf-8e5b-13ab65097d73",
+                    "label": "TrackEvent",
+                    "background": "#61D36F",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-5c2523c0-e156-4191-be21-bbac5a51a6e1",
+                    "label": "Redirect",
+                    "background": "#1EA1FF",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "a9eeda1d-dd4a-4bb1-acda-c80c6a73c0b2",
+            "root": false,
+            "$title": "Redirect - Atendimento Humano",
+            "$position": {
+                "top": "298.444px",
+                "left": "1055.44px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false,
+            "addonsSettings": {
+                "backgroundColor": "#1976d2",
+                "shape": "0 50% 50% 0"
+            }
+        },
+        "73911eb7-d4fe-412b-9206-de1ca3e2ee72": {
+            "$contentActions": [
+                {
+                    "action": {
+                        "$id": "b25f0f8a-6453-462c-89c6-4b6279ee85d2",
+                        "$typeOfContent": "chat-state",
+                        "$description": "",
+                        "$inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                        },
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "b1cc56f6-c8b2-4408-b3e1-b834cdb3d1a3",
+                            "type": "application/vnd.lime.chatstate+json",
+                            "content": {
+                                "state": "composing",
+                                "interval": 1000
+                            }
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "b1cc56f6-c8b2-4408-b3e1-b834cdb3d1a3",
+                                "type": "application/vnd.lime.chatstate+json",
+                                "content": {
+                                    "state": "composing",
+                                    "interval": 1000
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "action": {
+                        "$id": "1c3c0b3f-1c4a-48bf-a053-f99650e4ded6",
+                        "$typeOfContent": "text",
+                        "$description": "",
+                        "$inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                        },
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "6d6f5cd3-12fa-41bd-804b-a82089834551",
+                            "type": "text/plain",
+                            "content": "Olá! Estou aqui pra te ajudar no que você precisar!\n\nSou uma <b>IA</b> (Inteligência Artifical) <b>que está em fase de aprendizado</b> e peço que tenha paciência caso eu não entregue um resultado como você espera. <b>Mas darei o meu melhor!</b>",
+                            "metadata": {}
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "6d6f5cd3-12fa-41bd-804b-a82089834551",
+                                "type": "text/plain",
+                                "content": "Olá! Estou aqui pra te ajudar no que você precisar!\n\nSou uma <b>IA</b> (Inteligência Artifical) <b>que está em fase de aprendizado</b> e peço que tenha paciência caso eu não entregue um resultado como você espera. <b>Mas darei o meu melhor!</b>"
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "input": {
+                        "bypass": true,
+                        "$cardContent": {
+                            "document": {
+                                "id": "0111d3ce-f9fd-462d-bc7f-33d4675c3cd4",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [
+                {
+                    "stateId": "02b0af5f-b996-4e94-8419-bbc15680e15c",
+                    "typeOfStateId": "state",
+                    "$connId": "con_8",
+                    "$id": "446a4bb3-e00f-49a2-a125-e7ec5bf27806",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "exists",
+                            "values": []
+                        }
+                    ],
+                    "$invalid": false
+                }
+            ],
+            "$enteringCustomActions": [
+                {
+                    "$id": "dc5d7cb3-76f8-41b1-a637-4424410a26e3",
+                    "$typeOfContent": "",
+                    "type": "SetVariable",
+                    "$title": "Definir variável",
+                    "$invalid": false,
+                    "settings": {
+                        "variable": "perguntaIA-entrada",
+                        "value": "0"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [
+                {
+                    "$id": "bc2b18f2-b6be-4dab-b926-9429991351bd",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "perguntaIA-entrada",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "perguntaIA-entrada",
+                        "action": "{{perguntaIA-entrada}}"
+                    },
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "exists",
+                            "values": []
+                        }
+                    ]
+                }
+            ],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "fallback",
+                "$invalid": false
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-b4833fce-7532-45cb-bbe2-3e73a34e1a81",
+                    "label": "SetVariable",
+                    "background": "#FF4A1E",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-85d6eae6-ff7e-4189-9fbd-e681f6ce9e89",
+                    "label": "TrackEvent",
+                    "background": "#61D36F",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-514ded7c-eaab-49a0-951e-faeff0f54582",
+                    "label": "SendMessage",
+                    "background": "#EE82EE",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "73911eb7-d4fe-412b-9206-de1ca3e2ee72",
+            "root": false,
+            "$title": "pergunta IA-MSG",
+            "$position": {
+                "top": "496px",
+                "left": "785px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "4a874ed4-e934-4c5c-b974-3fafd921ea95": {
+            "$contentActions": [
+                {
+                    "action": {
+                        "$id": "291e93df-6056-4f89-b146-a6b299fcb072",
+                        "$typeOfContent": "chat-state",
+                        "$description": "",
+                        "$inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                        },
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "30f456ab-0586-4d6e-bfc3-049b1e644dc4",
+                            "type": "application/vnd.lime.chatstate+json",
+                            "content": {
+                                "state": "composing",
+                                "interval": 1000
+                            }
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "30f456ab-0586-4d6e-bfc3-049b1e644dc4",
+                                "type": "application/vnd.lime.chatstate+json",
+                                "content": {
+                                    "state": "composing",
+                                    "interval": 1000
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "action": {
+                        "$id": "0ee1d7b0-da27-4c2e-b226-40aa7e98b9c1",
+                        "$typeOfContent": "select-immediate",
+                        "$description": "",
+                        "$inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                        },
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "c10af8e0-fc26-4028-b71b-3f74f7d48a4c",
+                            "type": "application/vnd.lime.select+json",
+                            "content": {
+                                "text": "Infelizmente eu ainda não tenho informação o suficiente para responder isso.\n\n<b>Mas vamos tentar mais uma vez?</b>",
+                                "scope": "immediate",
+                                "options": [
+                                    {
+                                        "text": "Tentar de novo",
+                                        "previewText": "Tentar de novo",
+                                        "value": null,
+                                        "index": 0,
+                                        "type": null
+                                    },
+                                    {
+                                        "text": "Menu principal",
+                                        "previewText": "Menu principal",
+                                        "value": null,
+                                        "index": 1,
+                                        "type": null
+                                    }
+                                ],
+                                "quikReply": false
+                            },
+                            "metadata": {}
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "c10af8e0-fc26-4028-b71b-3f74f7d48a4c",
+                                "type": "application/vnd.lime.select+json",
+                                "content": {
+                                    "text": "Infelizmente eu ainda não tenho informação o suficiente para responder isso.\n\n<b>Mas vamos tentar mais uma vez?</b>",
+                                    "scope": "immediate",
+                                    "options": [
+                                        {
+                                            "text": "Tentar de novo",
+                                            "previewText": "Tentar de novo",
+                                            "value": null,
+                                            "index": 0,
+                                            "type": null
+                                        },
+                                        {
+                                            "text": "Menu principal",
+                                            "previewText": "Menu principal",
+                                            "value": null,
+                                            "index": 1,
+                                            "type": null
+                                        }
+                                    ],
+                                    "quikReply": false
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "input": {
+                        "bypass": false,
+                        "$cardContent": {
+                            "document": {
+                                "id": "515e6204-d6b2-41bf-ac22-59f1d0d55c46",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [
+                {
+                    "stateId": "02b0af5f-b996-4e94-8419-bbc15680e15c",
+                    "typeOfStateId": "state",
+                    "$connId": "con_13",
+                    "$contentId": "0ee1d7b0-da27-4c2e-b226-40aa7e98b9c1",
+                    "$id": "924c9c68-a71d-4d26-b277-5031db5f6d1a",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "equals",
+                            "values": [
+                                "Tentar de novo"
+                            ]
+                        }
+                    ],
+                    "$invalid": false
+                },
+                {
+                    "stateId": "94a9bbda-76e5-41f6-bf91-f8a75e13afdf",
+                    "typeOfStateId": "state",
+                    "$connId": "con_18",
+                    "$contentId": "0ee1d7b0-da27-4c2e-b226-40aa7e98b9c1",
+                    "$id": "3224db7e-7ce7-4968-aede-4cc10bfeddc1",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "equals",
+                            "values": [
+                                "Menu principal"
+                            ]
+                        }
+                    ],
+                    "$invalid": false
+                }
+            ],
+            "$enteringCustomActions": [],
+            "$leavingCustomActions": [
+                {
+                    "$id": "8719f8d7-c76a-4838-9db0-f1437c0115b5",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "perguntaIA-entrada",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "perguntaIA-entrada",
+                        "action": "Pergunta:{{perguntaIA-entrada}}-Resposta:{{resultado}}"
+                    },
+                    "conditions": []
+                },
+                {
+                    "$id": "5a2d8013-0ef2-4c37-bf5b-aa36942e6a03",
+                    "$typeOfContent": "",
+                    "type": "SetVariable",
+                    "$title": "Definir variável",
+                    "$invalid": false,
+                    "settings": {
+                        "variable": "perguntaIA",
+                        "value": "1"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$inputSuggestions": [
+                "Tentar de novo",
+                "Menu principal"
+            ],
+            "$defaultOutput": {
+                "stateId": "fallback",
+                "$invalid": false
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-75bb285e-7ed3-4346-99b5-44f361b0d7cf",
+                    "label": "TrackEvent",
+                    "background": "#61D36F",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-979423ac-a765-4d0e-b743-b51867c28746",
+                    "label": "SetVariable",
+                    "background": "#FF4A1E",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-449e74c0-f67b-4a3f-8ed6-e44358dde757",
+                    "label": "SendMessage",
+                    "background": "#EE82EE",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-8b428e8f-23b7-494d-9a80-ec53c46863d6",
+                    "label": "UserInput",
+                    "background": "#000000",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "4a874ed4-e934-4c5c-b974-3fafd921ea95",
+            "root": false,
+            "$title": "invalido",
+            "$position": {
+                "top": "819.444px",
+                "left": "1272.44px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "f98009ae-7f07-407b-9324-6c88b20db193": {
+            "$contentActions": [
+                {
+                    "action": {
+                        "$id": "c600b693-499f-4f0b-bd77-4bf37768cdbf",
+                        "$typeOfContent": "chat-state",
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "b8a62a31-b2f1-48a1-9ed3-19c1e6290fdd",
+                            "type": "application/vnd.lime.chatstate+json",
+                            "content": {
+                                "state": "composing",
+                                "interval": 1000
+                            }
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "b8a62a31-b2f1-48a1-9ed3-19c1e6290fdd",
+                                "type": "application/vnd.lime.chatstate+json",
+                                "content": {
+                                    "state": "composing",
+                                    "interval": 1000
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "action": {
+                        "$id": "5d3be972-9925-4b20-bf8e-9c9bb199ca5b",
+                        "$typeOfContent": "text",
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "6cef257e-7b37-43dd-8874-928b0537d861",
+                            "type": "text/plain",
+                            "content": "{{resultado}}",
+                            "metadata": {}
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "6cef257e-7b37-43dd-8874-928b0537d861",
+                                "type": "text/plain",
+                                "content": "{{resultado}}"
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "input": {
+                        "bypass": false,
+                        "$cardContent": {
+                            "document": {
+                                "id": "a523f2c2-e72d-4e9e-8bd7-b369f25e1f6a",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "perguntaIA-entrada"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false,
+                        "expiration": "2:0",
+                        "variable": "perguntaIA-entrada"
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [
+                {
+                    "stateId": "15f15873-0022-49a2-a953-d2a9fcc09d2d",
+                    "typeOfStateId": "state",
+                    "$connId": "con_23",
+                    "$id": "67ff8fa7-dd14-4b3f-85f8-4e235b319e27",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "equals",
+                            "values": [
+                                "#Encerrar"
+                            ]
+                        }
+                    ],
+                    "$isBuilderDefaultOutput": true,
+                    "$invalid": false
+                },
+                {
+                    "stateId": "073ea48f-3492-43e1-81fa-aa7c7470767c",
+                    "typeOfStateId": "state",
+                    "$connId": "con_28",
+                    "$id": "0ff8226c-4660-41f9-93b0-3a86092e75b1",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "exists",
+                            "values": []
+                        }
+                    ],
+                    "$invalid": false
+                },
+                {
+                    "stateId": "1dc987f9-c1b8-441d-acc2-f3a072181181",
+                    "typeOfStateId": "state",
+                    "$connId": "con_33",
+                    "$id": "53854052-479e-4590-b8d7-f4eaf77b7b28",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "notExists",
+                            "values": []
+                        }
+                    ],
+                    "$isBuilderDefaultOutput": true,
+                    "$invalid": false
+                }
+            ],
+            "$enteringCustomActions": [
+                {
+                    "$id": "dfae1ba9-1fa3-4341-9799-d9f4eec59f1c",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "perguntaIA-entrada",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "perguntaIA-entrada",
+                        "action": "Pergunta:{{perguntaIA-entrada}}-Resposta:{{resultado}}"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "fallback",
+                "$invalid": false
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-101deb7a-e149-4b93-b67d-3cd05d23abf4",
+                    "label": "TrackEvent",
+                    "background": "#61D36F",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-a36f5bb4-f221-4da1-aa76-3a46b68fdff2",
+                    "label": "SendMessage",
+                    "background": "#EE82EE",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-ea3d45dd-014c-48d6-b964-81b2ac91e7fc",
+                    "label": "UserInput",
+                    "background": "#000000",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "f98009ae-7f07-407b-9324-6c88b20db193",
+            "root": false,
+            "$title": "resposta",
+            "$position": {
+                "top": "858.556px",
+                "left": "287.111px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "1dc987f9-c1b8-441d-acc2-f3a072181181": {
+            "$contentActions": [
+                {
+                    "action": {
+                        "$id": "8210f476-aee5-48e4-9f96-09e3e789a25d",
+                        "$typeOfContent": "chat-state",
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "91e53b95-0ad0-4836-bac7-b3530e9d1c0b",
+                            "type": "application/vnd.lime.chatstate+json",
+                            "content": {
+                                "state": "composing",
+                                "interval": 1000
+                            }
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "91e53b95-0ad0-4836-bac7-b3530e9d1c0b",
+                                "type": "application/vnd.lime.chatstate+json",
+                                "content": {
+                                    "state": "composing",
+                                    "interval": 1000
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "action": {
+                        "$id": "3943f81c-14a5-4181-884b-34ce56bdd3c0",
+                        "$typeOfContent": "select-immediate",
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "4c7e36a7-b784-466b-8079-f686e027f36b",
+                            "type": "application/vnd.lime.select+json",
+                            "content": {
+                                "text": "Percebi que tem um tempinho que paramos de conversar.\n\nPrecisa de mais alguma ajuda em nossa conversa?",
+                                "scope": "immediate",
+                                "options": [
+                                    {
+                                        "text": "Tenho outra dúvida",
+                                        "previewText": "Tenho outra dúvida",
+                                        "value": null,
+                                        "index": 0,
+                                        "type": null
+                                    },
+                                    {
+                                        "index": -1,
+                                        "text": "Menu inicial",
+                                        "previewText": "Menu inicial",
+                                        "type": null,
+                                        "value": null
+                                    },
+                                    {
+                                        "index": -1,
+                                        "text": "Encerrar conversa",
+                                        "previewText": "Encerrar conversa",
+                                        "type": null,
+                                        "value": null
+                                    }
+                                ],
+                                "quikReply": false
+                            },
+                            "metadata": {}
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "4c7e36a7-b784-466b-8079-f686e027f36b",
+                                "type": "application/vnd.lime.select+json",
+                                "content": {
+                                    "text": "Percebi que tem um tempinho que paramos de conversar.\n\nPrecisa de mais alguma ajuda em nossa conversa?",
+                                    "scope": "immediate",
+                                    "options": [
+                                        {
+                                            "text": "Tenho outra dúvida",
+                                            "previewText": "Tenho outra dúvida",
+                                            "value": null,
+                                            "index": 0,
+                                            "type": null
+                                        },
+                                        {
+                                            "index": -1,
+                                            "text": "Menu inicial",
+                                            "previewText": "Menu inicial",
+                                            "type": null,
+                                            "value": null
+                                        },
+                                        {
+                                            "index": -1,
+                                            "text": "Encerrar conversa",
+                                            "previewText": "Encerrar conversa",
+                                            "type": null,
+                                            "value": null
+                                        }
+                                    ],
+                                    "quikReply": false
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "input": {
+                        "bypass": false,
+                        "$cardContent": {
+                            "document": {
+                                "id": "9b7638f3-9339-48ec-bdfe-5c8c6bce7c84",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false,
+                        "expiration": "2:0"
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [
+                {
+                    "stateId": "02b0af5f-b996-4e94-8419-bbc15680e15c",
+                    "typeOfStateId": "state",
+                    "$connId": "con_38",
+                    "$contentId": "3943f81c-14a5-4181-884b-34ce56bdd3c0",
+                    "$id": "b9643b9b-dfbe-43e1-96a7-aad274d35ced",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "equals",
+                            "values": [
+                                "Tenho outra dúvida"
+                            ]
+                        }
+                    ],
+                    "$invalid": false
+                },
+                {
+                    "stateId": "4e4c2cce-d907-4ac3-895a-30c99ee40dba",
+                    "typeOfStateId": "state",
+                    "$connId": "con_43",
+                    "$contentId": "3943f81c-14a5-4181-884b-34ce56bdd3c0",
+                    "$id": "84d9fbb9-4f41-42b1-b8ec-7bd875494432",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "equals",
+                            "values": [
+                                "Encerrar conversa"
+                            ]
+                        }
+                    ],
+                    "$invalid": false
+                },
+                {
+                    "stateId": "e86120cc-362f-477b-a3a8-438c715bdf2b",
+                    "typeOfStateId": "state",
+                    "$connId": "con_48",
+                    "$contentId": "3943f81c-14a5-4181-884b-34ce56bdd3c0",
+                    "$id": "2bcce468-3ff9-41a2-86a8-ca827a990785",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "equals",
+                            "values": [
+                                "Menu inicial"
+                            ]
+                        }
+                    ],
+                    "$invalid": false
+                }
+            ],
+            "$enteringCustomActions": [],
+            "$leavingCustomActions": [],
+            "$inputSuggestions": [
+                "Tenho outra dúvida",
+                "Menu inicial",
+                "Encerrar conversa"
+            ],
+            "$defaultOutput": {
+                "stateId": "fallback",
+                "$invalid": false
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-eeef76e7-ca00-477a-a74e-2d39f1a67fde",
+                    "label": "SendMessage",
+                    "background": "#EE82EE",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-0bd32b47-560c-4ebc-ad6c-58feb415c781",
+                    "label": "UserInput",
+                    "background": "#000000",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "1dc987f9-c1b8-441d-acc2-f3a072181181",
+            "root": false,
+            "$title": "algo mais?",
+            "$position": {
+                "top": "1098px",
+                "left": "288.333px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "4e4c2cce-d907-4ac3-895a-30c99ee40dba": {
+            "$contentActions": [
+                {
+                    "input": {
+                        "bypass": true,
+                        "$cardContent": {
+                            "document": {
+                                "id": "2bf3e861-b519-4079-89c0-ee146658e874",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [],
+            "$enteringCustomActions": [
+                {
+                    "$id": "75d62470-497d-44f3-b82f-a9dd6a3f5615",
+                    "$typeOfContent": "",
+                    "$description": "",
+                    "$inputSchema": {
+                        "type": "object",
+                        "properties": {},
+                        "required": []
+                    },
+                    "type": "TrackEvent",
+                    "$title": "ResolvidoNoBot",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {
+                            "Etiqueta": "FAQ"
+                        },
+                        "category": "Atendimento",
+                        "action": "ResolvidoNoBot"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [
+                {
+                    "$id": "4351556d-efd3-4f65-987b-34cdd4477ae3",
+                    "$typeOfContent": "",
+                    "type": "Redirect",
+                    "$title": "Redirecionar a um serviço",
+                    "$invalid": false,
+                    "settings": {
+                        "context": {
+                            "type": "text/plain",
+                            "value": "@redirect\n"
+                        },
+                        "address": "{{resource.redirect@finalizacao}}"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "onboarding",
+                "$invalid": false,
+                "typeOfStateId": "state"
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-e38e9140-c167-45f6-a436-7f1ff69c5fdb",
+                    "label": "TrackEvent",
+                    "background": "#61D36F",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-2a5932fc-8da5-41ef-9285-35bd9a308699",
+                    "label": "Redirect",
+                    "background": "#1EA1FF",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "4e4c2cce-d907-4ac3-895a-30c99ee40dba",
+            "root": false,
+            "$title": "#Encerrar",
+            "$position": {
+                "top": "1268.56px",
+                "left": "751px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "94a9bbda-76e5-41f6-bf91-f8a75e13afdf": {
+            "$contentActions": [
+                {
+                    "input": {
+                        "bypass": true,
+                        "$cardContent": {
+                            "document": {
+                                "id": "5db5112b-f48c-4687-973a-a53472ec1975",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [],
+            "$enteringCustomActions": [
+                {
+                    "$id": "5ee71fa9-0bf6-4215-aceb-c539b97d33d1",
+                    "$typeOfContent": "",
+                    "type": "Redirect",
+                    "$title": "@MENU",
+                    "$invalid": false,
+                    "settings": {
+                        "context": {
+                            "type": "text/plain",
+                            "value": "@MENU"
+                        },
+                        "address": "{{resource.redirect@captacao}}"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "onboarding",
+                "$invalid": false,
+                "typeOfStateId": "state"
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-bc629607-76e8-4da6-8485-830218268370",
+                    "label": "Redirect",
+                    "background": "#1EA1FF",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "94a9bbda-76e5-41f6-bf91-f8a75e13afdf",
+            "root": false,
+            "$title": "Menu inicial",
+            "$position": {
+                "top": "1229.11px",
+                "left": "1275.89px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "15f15873-0022-49a2-a953-d2a9fcc09d2d": {
+            "$contentActions": [
+                {
+                    "action": {
+                        "$id": "2bc70b6d-e702-4461-a6a1-f7393f8d7572",
+                        "$typeOfContent": "chat-state",
+                        "$description": "",
+                        "$inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                        },
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "c6feb524-ae4d-46f4-b3f8-d0394a108ebe",
+                            "type": "application/vnd.lime.chatstate+json",
+                            "content": {
+                                "state": "composing",
+                                "interval": 1000
+                            }
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "c6feb524-ae4d-46f4-b3f8-d0394a108ebe",
+                                "type": "application/vnd.lime.chatstate+json",
+                                "content": {
+                                    "state": "composing",
+                                    "interval": 1000
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "action": {
+                        "$id": "2528364d-cd98-42c4-b544-6c2082c18ce4",
+                        "$typeOfContent": "select-immediate",
+                        "$description": "",
+                        "$inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                        },
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "949c2a7c-ecc8-4eba-a2be-643fca4dc442",
+                            "type": "application/vnd.lime.select+json",
+                            "content": {
+                                "text": "Entendi que gostaria de encerrar nossa conversa, é isso mesmo? ",
+                                "scope": "immediate",
+                                "options": [
+                                    {
+                                        "text": "Sim, encerrar",
+                                        "previewText": "Sim, encerrar",
+                                        "value": null,
+                                        "index": 0,
+                                        "type": null
+                                    },
+                                    {
+                                        "text": "Tirar outra dúvida",
+                                        "previewText": "Tirar outra dúvida",
+                                        "value": null,
+                                        "index": 1,
+                                        "type": null
+                                    }
+                                ],
+                                "quikReply": false
+                            },
+                            "metadata": {}
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "949c2a7c-ecc8-4eba-a2be-643fca4dc442",
+                                "type": "application/vnd.lime.select+json",
+                                "content": {
+                                    "text": "Entendi que gostaria de encerrar nossa conversa, é isso mesmo? ",
+                                    "scope": "immediate",
+                                    "options": [
+                                        {
+                                            "text": "Sim, encerrar",
+                                            "previewText": "Sim, encerrar",
+                                            "value": null,
+                                            "index": 0,
+                                            "type": null
+                                        },
+                                        {
+                                            "text": "Tirar outra dúvida",
+                                            "previewText": "Tirar outra dúvida",
+                                            "value": null,
+                                            "index": 1,
+                                            "type": null
+                                        }
+                                    ],
+                                    "quikReply": false
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "input": {
+                        "bypass": false,
+                        "$cardContent": {
+                            "document": {
+                                "id": "9b7638f3-9339-48ec-bdfe-5c8c6bce7c84",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false,
+                        "expiration": "2:0"
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [
+                {
+                    "stateId": "4e4c2cce-d907-4ac3-895a-30c99ee40dba",
+                    "typeOfStateId": "state",
+                    "$connId": "con_53",
+                    "$contentId": "2528364d-cd98-42c4-b544-6c2082c18ce4",
+                    "$id": "3b160e53-d9bc-4f2a-b469-88839edfa638",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "equals",
+                            "values": [
+                                "Sim, encerrar"
+                            ]
+                        }
+                    ],
+                    "$invalid": false
+                },
+                {
+                    "stateId": "073ea48f-3492-43e1-81fa-aa7c7470767c",
+                    "typeOfStateId": "state",
+                    "$connId": "con_58",
+                    "$contentId": "2528364d-cd98-42c4-b544-6c2082c18ce4",
+                    "$id": "141e1496-40f3-4f64-9cbd-01d9e4164a4c",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "equals",
+                            "values": [
+                                "Tirar outra dúvida"
+                            ]
+                        }
+                    ],
+                    "$invalid": false
+                }
+            ],
+            "$enteringCustomActions": [],
+            "$leavingCustomActions": [],
+            "$inputSuggestions": [
+                "Sim, encerrar",
+                "Tirar outra dúvida"
+            ],
+            "$defaultOutput": {
+                "stateId": "fallback",
+                "$invalid": false
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-4b9861b7-ca63-4f09-97e6-cf6b09bf38fb",
+                    "label": "SendMessage",
+                    "background": "#EE82EE",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-a6d169ae-ae3d-4d85-8b79-73d9206f6b24",
+                    "label": "UserInput",
+                    "background": "#000000",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "15f15873-0022-49a2-a953-d2a9fcc09d2d",
+            "root": false,
+            "$title": "#Encerrar",
+            "$position": {
+                "top": "989.444px",
+                "left": "533.333px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "073ea48f-3492-43e1-81fa-aa7c7470767c": {
+            "$contentActions": [
+                {
+                    "input": {
+                        "bypass": true,
+                        "$cardContent": {
+                            "document": {
+                                "id": "123b33e8-dacf-4973-ad9f-1ff3271be40d",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [
+                {
+                    "stateId": "4e4c2cce-d907-4ac3-895a-30c99ee40dba",
+                    "typeOfStateId": "state",
+                    "$connId": "con_63",
+                    "$id": "9800b6fe-c817-4b93-96c3-7ad40021629a",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "contains",
+                            "values": [
+                                "SAIR"
+                            ]
+                        }
+                    ],
+                    "$isBuilderDefaultOutput": true,
+                    "$invalid": false
+                },
+                {
+                    "stateId": "94a9bbda-76e5-41f6-bf91-f8a75e13afdf",
+                    "typeOfStateId": "state",
+                    "$connId": "con_68",
+                    "$id": "44a1240c-5593-4edd-acbf-7de9a7096dfa",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "contains",
+                            "values": [
+                                "menu"
+                            ]
+                        }
+                    ],
+                    "$isBuilderDefaultOutput": true,
+                    "$invalid": false
+                },
+                {
+                    "stateId": "0be8270a-ac45-47c9-bd88-289126eb9cae",
+                    "typeOfStateId": "state",
+                    "$connId": "con_73",
+                    "$id": "544fa6d9-a80f-4234-8c5b-d6c50acac8a2",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "contains",
+                            "values": [
+                                "invalido"
+                            ],
+                            "variable": "invalido"
+                        },
+                        {
+                            "source": "context",
+                            "variable": "context.perguntaIA",
+                            "comparison": "contains",
+                            "values": [
+                                "1"
+                            ]
+                        }
+                    ],
+                    "$isBuilderDefaultOutput": true,
+                    "$invalid": false
+                },
+                {
+                    "stateId": "4a874ed4-e934-4c5c-b974-3fafd921ea95",
+                    "typeOfStateId": "state",
+                    "$connId": "con_78",
+                    "$id": "159c6e7c-3fbb-40bf-aae8-658809c93432",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "contains",
+                            "values": [
+                                "invalido"
+                            ]
+                        }
+                    ],
+                    "$isBuilderDefaultOutput": true,
+                    "$invalid": false
+                },
+                {
+                    "stateId": "f98009ae-7f07-407b-9324-6c88b20db193",
+                    "typeOfStateId": "state",
+                    "$connId": "con_83",
+                    "$id": "66c5e6d7-2dfe-457f-a739-3162249802eb",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "exists",
+                            "values": []
+                        }
+                    ],
+                    "$invalid": false
+                }
+            ],
+            "$enteringCustomActions": [],
+            "$leavingCustomActions": [],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "fallback",
+                "$invalid": false
+            },
+            "$localCustomActions": [],
+            "isAiGenerated": false,
+            "$tags": [],
+            "id": "073ea48f-3492-43e1-81fa-aa7c7470767c",
+            "root": false,
+            "$title": "Agente de IA",
+            "$position": {
+                "top": "867px",
+                "left": "791px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "02b0af5f-b996-4e94-8419-bbc15680e15c": {
+            "$contentActions": [
+                {
+                    "action": {
+                        "$id": "532a360c-01a0-4a5c-84df-08acc27d1769",
+                        "$typeOfContent": "chat-state",
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "595c87be-b040-4080-a7b7-ba52dc46601a",
+                            "type": "application/vnd.lime.chatstate+json",
+                            "content": {
+                                "state": "composing",
+                                "interval": 1000
+                            }
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "595c87be-b040-4080-a7b7-ba52dc46601a",
+                                "type": "application/vnd.lime.chatstate+json",
+                                "content": {
+                                    "state": "composing",
+                                    "interval": 1000
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "action": {
+                        "$id": "e5a06206-968e-4dfd-bf99-62f0bb907866",
+                        "$typeOfContent": "text",
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "e64c999c-f9b1-487f-9d0e-2b63fcbc130f",
+                            "type": "text/plain",
+                            "content": "<b>Como eu posso ajudar você, hoje?</b>",
+                            "metadata": {}
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "e64c999c-f9b1-487f-9d0e-2b63fcbc130f",
+                                "type": "text/plain",
+                                "content": "<b>Como eu posso ajudar você, hoje?</b>"
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "input": {
+                        "bypass": false,
+                        "$cardContent": {
+                            "document": {
+                                "id": "0111d3ce-f9fd-462d-bc7f-33d4675c3cd4",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "perguntaIA-entrada"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false,
+                        "variable": "perguntaIA-entrada",
+                        "expiration": "2:0"
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [
+                {
+                    "stateId": "073ea48f-3492-43e1-81fa-aa7c7470767c",
+                    "typeOfStateId": "state",
+                    "$connId": "con_88",
+                    "$id": "446a4bb3-e00f-49a2-a125-e7ec5bf27806",
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "exists",
+                            "values": []
+                        }
+                    ],
+                    "$invalid": false
+                }
+            ],
+            "$enteringCustomActions": [
+                {
+                    "$id": "dc5d7cb3-76f8-41b1-a637-4424410a26e3",
+                    "$typeOfContent": "",
+                    "type": "SetVariable",
+                    "$title": "Definir variável",
+                    "$invalid": false,
+                    "settings": {
+                        "variable": "perguntaIA-entrada",
+                        "value": "0"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [
+                {
+                    "$id": "bc2b18f2-b6be-4dab-b926-9429991351bd",
+                    "$typeOfContent": "",
+                    "type": "TrackEvent",
+                    "$title": "perguntaIA-entrada",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {},
+                        "category": "perguntaIA-entrada",
+                        "action": "{{perguntaIA-entrada}}"
+                    },
+                    "conditions": [
+                        {
+                            "source": "input",
+                            "comparison": "exists",
+                            "values": []
+                        }
+                    ]
+                }
+            ],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "fallback",
+                "$invalid": false
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-f6b9b170-8c23-47f6-a3bd-a25ea6923652",
+                    "label": "SetVariable",
+                    "background": "#FF4A1E",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-62af23bd-c10f-4ff0-9efe-8966a7f35d55",
+                    "label": "TrackEvent",
+                    "background": "#61D36F",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-72355b26-abb9-4ef6-80ab-013327fdd0e5",
+                    "label": "SendMessage",
+                    "background": "#EE82EE",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-e97913a6-6863-448d-8cb6-289426ff7cf5",
+                    "label": "UserInput",
+                    "background": "#000000",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "02b0af5f-b996-4e94-8419-bbc15680e15c",
+            "root": false,
+            "$title": "pergunta IA",
+            "$position": {
+                "top": "655px",
+                "left": "782px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "0be8270a-ac45-47c9-bd88-289126eb9cae": {
+            "$contentActions": [
+                {
+                    "action": {
+                        "$id": "274edcaa-152d-4600-9150-bbfb9cd10452",
+                        "$typeOfContent": "chat-state",
+                        "$description": "",
+                        "$inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                        },
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "70363e3c-f8e0-4a04-9b69-6fd1e83860a1",
+                            "type": "application/vnd.lime.chatstate+json",
+                            "content": {
+                                "state": "composing",
+                                "interval": 1000
+                            }
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "70363e3c-f8e0-4a04-9b69-6fd1e83860a1",
+                                "type": "application/vnd.lime.chatstate+json",
+                                "content": {
+                                    "state": "composing",
+                                    "interval": 1000
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "action": {
+                        "$id": "e97c29e3-70bf-44e6-b2aa-921c998c5608",
+                        "$typeOfContent": "text",
+                        "$description": "",
+                        "$inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                        },
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "b21875a6-5e8d-4656-b301-a47417ba9a6c",
+                            "type": "text/plain",
+                            "content": "Poxa, parece que não estou conseguindo te ajudar.\n\nMas eu ainda posso fazer algo!",
+                            "metadata": {}
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "b21875a6-5e8d-4656-b301-a47417ba9a6c",
+                                "type": "text/plain",
+                                "content": "Poxa, parece que não estou conseguindo te ajudar.\n\nMas eu ainda posso fazer algo!"
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "action": {
+                        "$id": "2ecbd75b-0b26-49ad-ab98-fccbafbd9218",
+                        "$typeOfContent": "chat-state",
+                        "$description": "",
+                        "$inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                        },
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "85f8f998-9449-4502-8d78-83e41df9c6be",
+                            "type": "application/vnd.lime.chatstate+json",
+                            "content": {
+                                "state": "composing",
+                                "interval": 1000
+                            }
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "85f8f998-9449-4502-8d78-83e41df9c6be",
+                                "type": "application/vnd.lime.chatstate+json",
+                                "content": {
+                                    "state": "composing",
+                                    "interval": 1000
+                                }
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "action": {
+                        "$id": "5d7b1aa3-0b17-4e3c-9841-6fb132c41cec",
+                        "$typeOfContent": "text",
+                        "$description": "",
+                        "$inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                        },
+                        "type": "SendMessage",
+                        "settings": {
+                            "id": "3a43295f-ce12-4367-a2da-ee31e6f44a84",
+                            "type": "text/plain",
+                            "content": "Vou te encaminhar para um de nossos atendentes ajudar você!\n\nAguarde só uns instantes...🕐 ",
+                            "metadata": {}
+                        },
+                        "$cardContent": {
+                            "document": {
+                                "id": "3a43295f-ce12-4367-a2da-ee31e6f44a84",
+                                "type": "text/plain",
+                                "content": "Vou te encaminhar para um de nossos atendentes ajudar você!\n\nAguarde só uns instantes...🕐 "
+                            },
+                            "editable": true,
+                            "deletable": true,
+                            "position": "left"
+                        }
+                    },
+                    "$invalid": false
+                },
+                {
+                    "input": {
+                        "bypass": true,
+                        "$cardContent": {
+                            "document": {
+                                "id": "8faa0e3f-3dad-480e-ad7d-fbc8e283fa05",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [],
+            "$enteringCustomActions": [
+                {
+                    "$id": "eed7a2d1-c41b-4910-9730-6e8267020e49",
+                    "$typeOfContent": "",
+                    "$description": "",
+                    "$inputSchema": {
+                        "type": "object",
+                        "properties": {},
+                        "required": []
+                    },
+                    "type": "MergeContact",
+                    "$title": "FAQ Volks",
+                    "$invalid": false,
+                    "settings": {
+                        "extras": {
+                            "Fila": "FAQ Volks"
+                        }
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "a9eeda1d-dd4a-4bb1-acda-c80c6a73c0b2",
+                "$invalid": false,
+                "typeOfStateId": "state"
+            },
+            "$localCustomActions": [],
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-fd77e1cc-ce29-4a91-a534-93eb037682d8",
+                    "label": "MergeContact",
+                    "background": "#FF1E90",
+                    "canChangeBackground": false
+                },
+                {
+                    "id": "blip-tag-6e742708-9ba6-4c23-968f-cb62240e17bf",
+                    "label": "SendMessage",
+                    "background": "#EE82EE",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "0be8270a-ac45-47c9-bd88-289126eb9cae",
+            "root": false,
+            "$title": "Persistente",
+            "$position": {
+                "top": "1025px",
+                "left": "917px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        },
+        "e86120cc-362f-477b-a3a8-438c715bdf2b": {
+            "$contentActions": [
+                {
+                    "input": {
+                        "bypass": true,
+                        "$cardContent": {
+                            "document": {
+                                "id": "5db5112b-f48c-4687-973a-a53472ec1975",
+                                "type": "text/plain",
+                                "textContent": "Entrada do usuário",
+                                "content": "Entrada do usuário"
+                            },
+                            "editable": false,
+                            "deletable": true,
+                            "position": "right",
+                            "editing": false
+                        },
+                        "$invalid": false
+                    },
+                    "$invalid": false
+                }
+            ],
+            "$conditionOutputs": [],
+            "$enteringCustomActions": [
+                {
+                    "$id": "5ee71fa9-0bf6-4215-aceb-c539b97d33d1",
+                    "$typeOfContent": "",
+                    "type": "Redirect",
+                    "$title": "@MENU",
+                    "$invalid": false,
+                    "settings": {
+                        "context": {
+                            "type": "text/plain",
+                            "value": "@MENU"
+                        },
+                        "address": "{{resource.redirect@captacao}}"
+                    },
+                    "conditions": []
+                }
+            ],
+            "$leavingCustomActions": [],
+            "$inputSuggestions": [],
+            "$defaultOutput": {
+                "stateId": "onboarding",
+                "$invalid": false,
+                "typeOfStateId": "state"
+            },
+            "isAiGenerated": false,
+            "$tags": [
+                {
+                    "id": "blip-tag-09531065-d950-49e2-8101-788d3ae0dbd7",
+                    "label": "Redirect",
+                    "background": "#1EA1FF",
+                    "canChangeBackground": false
+                }
+            ],
+            "id": "e86120cc-362f-477b-a3a8-438c715bdf2b",
+            "root": false,
+            "$title": "Menu inicial [Duplicate]",
+            "$position": {
+                "top": "1296px",
+                "left": "288.222px"
+            },
+            "$invalidContentActions": false,
+            "$invalidOutputs": false,
+            "$invalidCustomActions": false,
+            "$invalid": false
+        }
+    },
+    "globalActions": {
+        "$contentActions": [],
+        "$conditionOutputs": [],
+        "$enteringCustomActions": [],
+        "$leavingCustomActions": [],
+        "$inputSuggestions": [],
+        "$defaultOutput": {
+            "stateId": "fallback",
+            "$invalid": false
+        },
+        "$tags": [],
+        "id": "global-actions",
+        "$invalidContentActions": false,
+        "$invalidOutputs": false,
+        "$invalidCustomActions": false,
+        "$invalid": false
+    }
+}
+
+
